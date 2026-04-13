@@ -1,0 +1,33 @@
+{%- comment -%} 
+Announcement Bar Snippet 
+Reads from global theme settings (settings_schema.json). 
+This snippet is rendered in the header if the merchant has 
+enabled the announcement bar via the Theme Editor. 
+Settings used: - settings.show_announcement  (checkbox — show/hide) - settings.announcement_text  (text — the message) - settings.announcement_bg_color  (color — background) - settings.announcement_text_color  (color — text) - settings.announcement_link  (url — optional link) 
+{%- endcomment -%} 
+{% if settings.show_announcement %} 
+<div  
+class="announcement-bar" 
+style=" 
+background-color: {{ settings.announcement_bg_color }}; 
+color: {{ settings.announcement_text_color }}; 
+text-align: center; 
+padding: 10px 20px; 
+font-size: 14px; 
+font-weight: 500; 
+" 
+> 
+{% if settings.announcement_link != blank %} 
+<!-- If a link URL is set, wrap the text in an anchor tag --> 
+<a  
+href="{{ settings.announcement_link }}"  
+style="color: {{ settings.announcement_text_color }}; text-decoration: none;" 
+> 
+{{ settings.announcement_text }} 
+</a> 
+{% else %} 
+<!-- No link — just display the text --> 
+{{ settings.announcement_text }} 
+{% endif %} 
+</div> 
+{% endif %}
